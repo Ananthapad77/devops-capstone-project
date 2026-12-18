@@ -1,4 +1,10 @@
-# DevOps Capstone Template
+# devops-capstone-project
+
+## Project Description
+
+This capstone project builds a **customer accounts microservice** for an e-commerce website. It is a Python Flask REST API backed by a database that stores customer names and addresses. Other microservices can call it to create, read, update, delete, and list customer accounts.
+
+This repository also holds the Agile planning for the project (Sprint 0): a GitHub Kanban board, user stories, labels, and a three-sprint plan.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
