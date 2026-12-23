@@ -4,6 +4,7 @@
 [![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
 
 ![Build Status](https://github.com/Ananthapad77/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+CI runs on every push and pull request.
 
 
 
