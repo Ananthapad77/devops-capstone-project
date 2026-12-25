@@ -50,3 +50,49 @@ spec:
           rm -rf "${WORKSPACE_SOURCE_PATH}"/..?*
         fi
 
+
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: flake8
+spec:
+  workspaces:
+    - name: source
+  steps:
+    - name: lint
+      image: python:3.9-slim
+      workingDir: $(workspaces.source.path)
+      securityContext:
+        runAsUser: 0
+      script: |
+        pip install flake8
+        flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: nose
+spec:
+  workspaces:
+    - name: source
+  steps:
+    - name: test
+      image: python:3.9-slim
+      workingDir: $(workspaces.source.path)
+      securityContext:
+        runAsUser: 0
+      env:
+        - name: DATABASE_HOST
+          value: postgresql
+        - name: DATABASE_NAME
+          valueFrom: {secretKeyRef: {name: postgresql, key: database-name}}
+        - name: DATABASE_USER
+          valueFrom: {secretKeyRef: {name: postgresql, key: database-user}}
+        - name: DATABASE_PASSWORD
+          valueFrom: {secretKeyRef: {name: postgresql, key: database-password}}
+        - name: DATABASE_URI
+          value: postgresql://$(DATABASE_USER):$(DATABASE_PASSWORD)@postgresql:5432/$(DATABASE_NAME)
+      script: |
+        pip install -r requirements.txt
+        nosetests
